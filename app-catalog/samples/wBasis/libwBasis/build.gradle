@@ -23,6 +23,7 @@ android {
             res.srcDirs(
                     'src/main/res',
                     'src/main/res-sw',
+                    'src/main/res-custom'
             )
         }
     }

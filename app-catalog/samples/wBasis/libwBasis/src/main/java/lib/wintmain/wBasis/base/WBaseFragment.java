@@ -1,5 +1,5 @@
 /*
- * Copyright 2023-2024 wintmain
+ * Copyright 2023-2026 wintmain
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package lib.wintmain.wBasis;
+package lib.wintmain.wBasis.base;
 
 import android.app.Activity;
 import android.app.Application;
@@ -34,7 +34,7 @@ import lib.wintmain.wBasis.action.*;
 import java.util.List;
 
 /** desc : Fragment 技术基类 */
-public abstract class BaseFragment<A extends BaseActivity> extends Fragment
+public abstract class WBaseFragment<A extends WBaseActivity> extends Fragment
         implements ActivityAction,
         ResourcesAction,
         HandlerAction,
@@ -164,16 +164,16 @@ public abstract class BaseFragment<A extends BaseActivity> extends Fragment
 
     /** startActivityForResult 方法优化 */
     public void startActivityForResult(
-            Class<? extends Activity> clazz, BaseActivity.OnActivityCallback callback) {
+            Class<? extends Activity> clazz, WBaseActivity.OnActivityCallback callback) {
         getAttachActivity().startActivityForResult(clazz, callback);
     }
 
-    public void startActivityForResult(Intent intent, BaseActivity.OnActivityCallback callback) {
+    public void startActivityForResult(Intent intent, WBaseActivity.OnActivityCallback callback) {
         getAttachActivity().startActivityForResult(intent, null, callback);
     }
 
     public void startActivityForResult(
-            Intent intent, Bundle options, BaseActivity.OnActivityCallback callback) {
+            Intent intent, Bundle options, WBaseActivity.OnActivityCallback callback) {
         getAttachActivity().startActivityForResult(intent, options, callback);
     }
 
@@ -190,12 +190,12 @@ public abstract class BaseFragment<A extends BaseActivity> extends Fragment
         List<Fragment> fragments = getChildFragmentManager().getFragments();
         for (Fragment fragment : fragments) {
             // 这个子 Fragment 必须是 BaseFragment 的子类，并且处于可见状态
-            if (!(fragment instanceof BaseFragment)
+            if (!(fragment instanceof WBaseFragment)
                     || fragment.getLifecycle().getCurrentState() != Lifecycle.State.RESUMED) {
                 continue;
             }
             // 将按键事件派发给子 Fragment 进行处理
-            if (((BaseFragment<?>) fragment).dispatchKeyEvent(event)) {
+            if (((WBaseFragment<?>) fragment).dispatchKeyEvent(event)) {
                 // 如果子 Fragment 拦截了这个事件，那么就不交给父 Fragment 处理
                 return true;
             }

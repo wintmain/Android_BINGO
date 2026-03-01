@@ -1,5 +1,5 @@
 /*
- * Copyright 2023-2024 wintmain
+ * Copyright 2023-2026 wintmain
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package lib.wintmain.wBasis;
+package lib.wintmain.wBasis.base;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -37,6 +37,7 @@ import androidx.core.content.ContextCompat;
 import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.LifecycleOwner;
 import androidx.lifecycle.LifecycleRegistry;
+import lib.wintmain.wBasis.R;
 import lib.wintmain.wBasis.action.*;
 
 import java.lang.ref.SoftReference;
@@ -44,7 +45,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** desc : Dialog 技术基类 */
-public class BaseDialog extends AppCompatDialog
+public class WBaseDialog extends AppCompatDialog
         implements LifecycleOwner,
         ActivityAction,
         ResourcesAction,
@@ -56,21 +57,21 @@ public class BaseDialog extends AppCompatDialog
         DialogInterface.OnCancelListener,
         DialogInterface.OnDismissListener {
 
-    private final ListenersWrapper<BaseDialog> mListeners = new ListenersWrapper<>(this);
+    private final ListenersWrapper<WBaseDialog> mListeners = new ListenersWrapper<>(this);
     private final LifecycleRegistry mLifecycle = new LifecycleRegistry(this);
 
     @Nullable
-    private List<BaseDialog.OnShowListener> mShowListeners;
+    private List<WBaseDialog.OnShowListener> mShowListeners;
     @Nullable
-    private List<BaseDialog.OnCancelListener> mCancelListeners;
+    private List<WBaseDialog.OnCancelListener> mCancelListeners;
     @Nullable
-    private List<BaseDialog.OnDismissListener> mDismissListeners;
+    private List<WBaseDialog.OnDismissListener> mDismissListeners;
 
-    public BaseDialog(Context context) {
+    public WBaseDialog(Context context) {
         this(context, R.style.BaseDialogTheme);
     }
 
-    public BaseDialog(Context context, @StyleRes int themeResId) {
+    public WBaseDialog(Context context, @StyleRes int themeResId) {
         super(context, themeResId);
     }
 
@@ -150,7 +151,7 @@ public class BaseDialog extends AppCompatDialog
     public int getWindowAnimations() {
         Window window = getWindow();
         if (window == null) {
-            return BaseDialog.ANIM_DEFAULT;
+            return WBaseDialog.ANIM_DEFAULT;
         }
         return window.getAttributes().windowAnimations;
     }
@@ -207,7 +208,7 @@ public class BaseDialog extends AppCompatDialog
      * 设置一个显示监听器
      *
      * @param listener 显示监听器对象
-     * @deprecated 请使用 {@link #addOnShowListener(BaseDialog.OnShowListener)}}
+     * @deprecated 请使用 {@link #addOnShowListener(WBaseDialog.OnShowListener)}}
      */
     @Deprecated
     @Override
@@ -222,7 +223,7 @@ public class BaseDialog extends AppCompatDialog
      * 设置一个取消监听器
      *
      * @param listener 取消监听器对象
-     * @deprecated 请使用 {@link #addOnCancelListener(BaseDialog.OnCancelListener)}
+     * @deprecated 请使用 {@link #addOnCancelListener(WBaseDialog.OnCancelListener)}
      */
     @Deprecated
     @Override
@@ -237,7 +238,7 @@ public class BaseDialog extends AppCompatDialog
      * 设置一个销毁监听器
      *
      * @param listener 销毁监听器对象
-     * @deprecated 请使用 {@link #addOnDismissListener(BaseDialog.OnDismissListener)}
+     * @deprecated 请使用 {@link #addOnDismissListener(WBaseDialog.OnDismissListener)}
      */
     @Deprecated
     @Override
@@ -252,7 +253,7 @@ public class BaseDialog extends AppCompatDialog
      * 设置一个按键监听器
      *
      * @param listener 按键监听器对象
-     * @deprecated 请使用 {@link #setOnKeyListener(BaseDialog.OnKeyListener)}
+     * @deprecated 请使用 {@link #setOnKeyListener(WBaseDialog.OnKeyListener)}
      */
     @Deprecated
     @Override
@@ -260,7 +261,7 @@ public class BaseDialog extends AppCompatDialog
         super.setOnKeyListener(listener);
     }
 
-    public void setOnKeyListener(@Nullable BaseDialog.OnKeyListener listener) {
+    public void setOnKeyListener(@Nullable WBaseDialog.OnKeyListener listener) {
         super.setOnKeyListener(new KeyListenerWrapper(listener));
     }
 
@@ -269,7 +270,7 @@ public class BaseDialog extends AppCompatDialog
      *
      * @param listener 监听器对象
      */
-    public void addOnShowListener(@Nullable BaseDialog.OnShowListener listener) {
+    public void addOnShowListener(@Nullable WBaseDialog.OnShowListener listener) {
         if (mShowListeners == null) {
             mShowListeners = new ArrayList<>();
             super.setOnShowListener(mListeners);
@@ -282,7 +283,7 @@ public class BaseDialog extends AppCompatDialog
      *
      * @param listener 监听器对象
      */
-    public void addOnCancelListener(@Nullable BaseDialog.OnCancelListener listener) {
+    public void addOnCancelListener(@Nullable WBaseDialog.OnCancelListener listener) {
         if (mCancelListeners == null) {
             mCancelListeners = new ArrayList<>();
             super.setOnCancelListener(mListeners);
@@ -295,7 +296,7 @@ public class BaseDialog extends AppCompatDialog
      *
      * @param listener 监听器对象
      */
-    public void addOnDismissListener(@Nullable BaseDialog.OnDismissListener listener) {
+    public void addOnDismissListener(@Nullable WBaseDialog.OnDismissListener listener) {
         if (mDismissListeners == null) {
             mDismissListeners = new ArrayList<>();
             super.setOnDismissListener(mListeners);
@@ -308,7 +309,7 @@ public class BaseDialog extends AppCompatDialog
      *
      * @param listener 监听器对象
      */
-    public void removeOnShowListener(@Nullable BaseDialog.OnShowListener listener) {
+    public void removeOnShowListener(@Nullable WBaseDialog.OnShowListener listener) {
         if (mShowListeners == null) {
             return;
         }
@@ -320,7 +321,7 @@ public class BaseDialog extends AppCompatDialog
      *
      * @param listener 监听器对象
      */
-    public void removeOnCancelListener(@Nullable BaseDialog.OnCancelListener listener) {
+    public void removeOnCancelListener(@Nullable WBaseDialog.OnCancelListener listener) {
         if (mCancelListeners == null) {
             return;
         }
@@ -332,7 +333,7 @@ public class BaseDialog extends AppCompatDialog
      *
      * @param listener 监听器对象
      */
-    public void removeOnDismissListener(@Nullable BaseDialog.OnDismissListener listener) {
+    public void removeOnDismissListener(@Nullable WBaseDialog.OnDismissListener listener) {
         if (mDismissListeners == null) {
             return;
         }
@@ -340,19 +341,19 @@ public class BaseDialog extends AppCompatDialog
     }
 
     /** 设置显示监听器集合 */
-    private void setOnShowListeners(@Nullable List<BaseDialog.OnShowListener> listeners) {
+    private void setOnShowListeners(@Nullable List<WBaseDialog.OnShowListener> listeners) {
         super.setOnShowListener(mListeners);
         mShowListeners = listeners;
     }
 
     /** 设置取消监听器集合 */
-    private void setOnCancelListeners(@Nullable List<BaseDialog.OnCancelListener> listeners) {
+    private void setOnCancelListeners(@Nullable List<WBaseDialog.OnCancelListener> listeners) {
         super.setOnCancelListener(mListeners);
         mCancelListeners = listeners;
     }
 
     /** 设置销毁监听器集合 */
-    private void setOnDismissListeners(@Nullable List<BaseDialog.OnDismissListener> listeners) {
+    private void setOnDismissListeners(@Nullable List<WBaseDialog.OnDismissListener> listeners) {
         super.setOnDismissListener(mListeners);
         mDismissListeners = listeners;
     }
@@ -419,46 +420,46 @@ public class BaseDialog extends AppCompatDialog
     public interface OnClickListener<V extends View> {
 
         /** 点击事件触发了 */
-        void onClick(BaseDialog dialog, V view);
+        void onClick(WBaseDialog dialog, V view);
     }
 
     /** 创建监听器 */
     public interface OnCreateListener {
 
         /** Dialog 创建了 */
-        void onCreate(BaseDialog dialog);
+        void onCreate(WBaseDialog dialog);
     }
 
     /** 显示监听器 */
     public interface OnShowListener {
 
         /** Dialog 显示了 */
-        void onShow(BaseDialog dialog);
+        void onShow(WBaseDialog dialog);
     }
 
     /** 取消监听器 */
     public interface OnCancelListener {
 
         /** Dialog 取消了 */
-        void onCancel(BaseDialog dialog);
+        void onCancel(WBaseDialog dialog);
     }
 
     /** 销毁监听器 */
     public interface OnDismissListener {
 
         /** Dialog 销毁了 */
-        void onDismiss(BaseDialog dialog);
+        void onDismiss(WBaseDialog dialog);
     }
 
     /** 按键监听器 */
     public interface OnKeyListener {
 
         /** 触发了按键 */
-        boolean onKey(BaseDialog dialog, KeyEvent event);
+        boolean onKey(WBaseDialog dialog, KeyEvent event);
     }
 
     @SuppressWarnings("unchecked")
-    public static class Builder<B extends BaseDialog.Builder<?>>
+    public static class Builder<B extends WBaseDialog.Builder<?>>
             implements ActivityAction, ResourcesAction, ClickAction, KeyboardAction {
 
         /** Activity 对象 */
@@ -468,16 +469,16 @@ public class BaseDialog extends AppCompatDialog
         private final Context mContext;
 
         /** Dialog 显示监听 */
-        private final List<BaseDialog.OnShowListener> mShowListeners = new ArrayList<>();
+        private final List<WBaseDialog.OnShowListener> mShowListeners = new ArrayList<>();
 
         /** Dialog 取消监听 */
-        private final List<BaseDialog.OnCancelListener> mCancelListeners = new ArrayList<>();
+        private final List<WBaseDialog.OnCancelListener> mCancelListeners = new ArrayList<>();
 
         /** Dialog 销毁监听 */
-        private final List<BaseDialog.OnDismissListener> mDismissListeners = new ArrayList<>();
+        private final List<WBaseDialog.OnDismissListener> mDismissListeners = new ArrayList<>();
 
         /** Dialog 对象 */
-        private BaseDialog mDialog;
+        private WBaseDialog mDialog;
 
         /** Dialog 布局 */
         private View mContentView;
@@ -486,7 +487,7 @@ public class BaseDialog extends AppCompatDialog
         private int mThemeId = R.style.BaseDialogTheme;
 
         /** 动画样式 */
-        private int mAnimStyle = BaseDialog.ANIM_DEFAULT;
+        private int mAnimStyle = WBaseDialog.ANIM_DEFAULT;
 
         /** 宽度和高度 */
         private int mWidth = WindowManager.LayoutParams.WRAP_CONTENT;
@@ -515,13 +516,13 @@ public class BaseDialog extends AppCompatDialog
         private float mBackgroundDimAmount = 0.5f;
 
         /** Dialog 创建监听 */
-        private BaseDialog.OnCreateListener mCreateListener;
+        private WBaseDialog.OnCreateListener mCreateListener;
 
         /** Dialog 按键监听 */
-        private BaseDialog.OnKeyListener mKeyListener;
+        private WBaseDialog.OnKeyListener mKeyListener;
 
         /** 点击事件集合 */
-        private SparseArray<BaseDialog.OnClickListener<?>> mClickArray;
+        private SparseArray<WBaseDialog.OnClickListener<?>> mClickArray;
 
         public Builder(Activity activity) {
             this((Context) activity);
@@ -660,31 +661,31 @@ public class BaseDialog extends AppCompatDialog
         }
 
         /** 设置创建监听 */
-        public B setOnCreateListener(@NonNull BaseDialog.OnCreateListener listener) {
+        public B setOnCreateListener(@NonNull WBaseDialog.OnCreateListener listener) {
             mCreateListener = listener;
             return (B) this;
         }
 
         /** 添加显示监听 */
-        public B addOnShowListener(@NonNull BaseDialog.OnShowListener listener) {
+        public B addOnShowListener(@NonNull WBaseDialog.OnShowListener listener) {
             mShowListeners.add(listener);
             return (B) this;
         }
 
         /** 添加取消监听 */
-        public B addOnCancelListener(@NonNull BaseDialog.OnCancelListener listener) {
+        public B addOnCancelListener(@NonNull WBaseDialog.OnCancelListener listener) {
             mCancelListeners.add(listener);
             return (B) this;
         }
 
         /** 添加销毁监听 */
-        public B addOnDismissListener(@NonNull BaseDialog.OnDismissListener listener) {
+        public B addOnDismissListener(@NonNull WBaseDialog.OnDismissListener listener) {
             mDismissListeners.add(listener);
             return (B) this;
         }
 
         /** 设置按键监听 */
-        public B setOnKeyListener(@NonNull BaseDialog.OnKeyListener listener) {
+        public B setOnKeyListener(@NonNull WBaseDialog.OnKeyListener listener) {
             mKeyListener = listener;
             if (isCreated()) {
                 mDialog.setOnKeyListener(listener);
@@ -746,7 +747,7 @@ public class BaseDialog extends AppCompatDialog
 
         /** 设置点击事件 */
         public B setOnClickListener(
-                @IdRes int id, @NonNull BaseDialog.OnClickListener<?> listener) {
+                @IdRes int id, @NonNull WBaseDialog.OnClickListener<?> listener) {
             if (mClickArray == null) {
                 mClickArray = new SparseArray<>();
             }
@@ -763,7 +764,7 @@ public class BaseDialog extends AppCompatDialog
 
         /** 创建 */
         @SuppressLint("RtlHardcoded")
-        public BaseDialog create() {
+        public WBaseDialog create() {
             // 判断布局是否为空
             if (mContentView == null) {
                 throw new IllegalArgumentException("are you ok?");
@@ -780,22 +781,22 @@ public class BaseDialog extends AppCompatDialog
             }
 
             // 如果当前没有设置动画效果，就设置一个默认的动画效果
-            if (mAnimStyle == BaseDialog.ANIM_DEFAULT) {
+            if (mAnimStyle == WBaseDialog.ANIM_DEFAULT) {
                 switch (mGravity) {
                     case Gravity.TOP:
-                        mAnimStyle = BaseDialog.ANIM_TOP;
+                        mAnimStyle = WBaseDialog.ANIM_TOP;
                         break;
                     case Gravity.BOTTOM:
-                        mAnimStyle = BaseDialog.ANIM_BOTTOM;
+                        mAnimStyle = WBaseDialog.ANIM_BOTTOM;
                         break;
                     case Gravity.LEFT:
-                        mAnimStyle = BaseDialog.ANIM_LEFT;
+                        mAnimStyle = WBaseDialog.ANIM_LEFT;
                         break;
                     case Gravity.RIGHT:
-                        mAnimStyle = BaseDialog.ANIM_RIGHT;
+                        mAnimStyle = WBaseDialog.ANIM_RIGHT;
                         break;
                     default:
-                        mAnimStyle = BaseDialog.ANIM_DEFAULT;
+                        mAnimStyle = WBaseDialog.ANIM_DEFAULT;
                         break;
                 }
             }
@@ -896,8 +897,8 @@ public class BaseDialog extends AppCompatDialog
 
         /** 创建 Dialog 对象（子类可以重写此方法来改变 Dialog 类型） */
         @NonNull
-        protected BaseDialog createDialog(Context context, @StyleRes int themeId) {
-            return new BaseDialog(context, themeId);
+        protected WBaseDialog createDialog(Context context, @StyleRes int themeId) {
+            return new WBaseDialog(context, themeId);
         }
 
         /** 延迟执行 */
@@ -993,7 +994,7 @@ public class BaseDialog extends AppCompatDialog
         }
 
         /** 获取当前 Dialog 对象 */
-        public BaseDialog getDialog() {
+        public WBaseDialog getDialog() {
             return mDialog;
         }
     }
@@ -1001,22 +1002,22 @@ public class BaseDialog extends AppCompatDialog
     /** Dialog 生命周期绑定 */
     private static final class DialogLifecycle
             implements Application.ActivityLifecycleCallbacks,
-            BaseDialog.OnShowListener,
-            BaseDialog.OnDismissListener {
+            WBaseDialog.OnShowListener,
+            WBaseDialog.OnDismissListener {
 
-        private BaseDialog mDialog;
+        private WBaseDialog mDialog;
         private Activity mActivity;
 
         /** Dialog 动画样式（避免 Dialog 从后台返回到前台后再次触发动画效果） */
         private int mDialogAnim;
 
-        private DialogLifecycle(Activity activity, BaseDialog dialog) {
+        private DialogLifecycle(Activity activity, WBaseDialog dialog) {
             mActivity = activity;
             dialog.addOnShowListener(this);
             dialog.addOnDismissListener(this);
         }
 
-        private static void with(Activity activity, BaseDialog dialog) {
+        private static void with(Activity activity, WBaseDialog dialog) {
             new DialogLifecycle(activity, dialog);
         }
 
@@ -1063,7 +1064,7 @@ public class BaseDialog extends AppCompatDialog
             // 获取 Dialog 动画样式
             mDialogAnim = mDialog.getWindowAnimations();
             // 设置 Dialog 无动画效果
-            mDialog.setWindowAnimations(BaseDialog.ANIM_EMPTY);
+            mDialog.setWindowAnimations(WBaseDialog.ANIM_EMPTY);
         }
 
         @Override
@@ -1096,13 +1097,13 @@ public class BaseDialog extends AppCompatDialog
         }
 
         @Override
-        public void onShow(BaseDialog dialog) {
+        public void onShow(WBaseDialog dialog) {
             mDialog = dialog;
             registerActivityLifecycleCallbacks();
         }
 
         @Override
-        public void onDismiss(BaseDialog dialog) {
+        public void onDismiss(WBaseDialog dialog) {
             mDialog = null;
             unregisterActivityLifecycleCallbacks();
         }
@@ -1177,11 +1178,11 @@ public class BaseDialog extends AppCompatDialog
     @SuppressWarnings("rawtypes")
     private static final class ViewClickWrapper implements View.OnClickListener {
 
-        private final BaseDialog mDialog;
+        private final WBaseDialog mDialog;
         @Nullable
-        private final BaseDialog.OnClickListener mListener;
+        private final WBaseDialog.OnClickListener mListener;
 
-        private ViewClickWrapper(BaseDialog dialog, @Nullable BaseDialog.OnClickListener listener) {
+        private ViewClickWrapper(WBaseDialog dialog, @Nullable WBaseDialog.OnClickListener listener) {
             mDialog = dialog;
             mListener = listener;
         }
@@ -1199,14 +1200,14 @@ public class BaseDialog extends AppCompatDialog
     /** 显示监听包装类 */
     private static final class ShowListenerWrapper
             extends SoftReference<DialogInterface.OnShowListener>
-            implements BaseDialog.OnShowListener {
+            implements WBaseDialog.OnShowListener {
 
         private ShowListenerWrapper(DialogInterface.OnShowListener referent) {
             super(referent);
         }
 
         @Override
-        public void onShow(BaseDialog dialog) {
+        public void onShow(WBaseDialog dialog) {
             // 在横竖屏切换后监听对象会为空
             if (get() == null) {
                 return;
@@ -1218,14 +1219,14 @@ public class BaseDialog extends AppCompatDialog
     /** 取消监听包装类 */
     private static final class CancelListenerWrapper
             extends SoftReference<DialogInterface.OnCancelListener>
-            implements BaseDialog.OnCancelListener {
+            implements WBaseDialog.OnCancelListener {
 
         private CancelListenerWrapper(DialogInterface.OnCancelListener referent) {
             super(referent);
         }
 
         @Override
-        public void onCancel(BaseDialog dialog) {
+        public void onCancel(WBaseDialog dialog) {
             // 在横竖屏切换后监听对象会为空
             if (get() == null) {
                 return;
@@ -1237,14 +1238,14 @@ public class BaseDialog extends AppCompatDialog
     /** 销毁监听包装类 */
     private static final class DismissListenerWrapper
             extends SoftReference<DialogInterface.OnDismissListener>
-            implements BaseDialog.OnDismissListener {
+            implements WBaseDialog.OnDismissListener {
 
         private DismissListenerWrapper(DialogInterface.OnDismissListener referent) {
             super(referent);
         }
 
         @Override
-        public void onDismiss(BaseDialog dialog) {
+        public void onDismiss(WBaseDialog dialog) {
             // 在横竖屏切换后监听对象会为空
             if (get() == null) {
                 return;
@@ -1256,19 +1257,19 @@ public class BaseDialog extends AppCompatDialog
     /** 按键监听包装类 */
     private static final class KeyListenerWrapper implements DialogInterface.OnKeyListener {
 
-        private final BaseDialog.OnKeyListener mListener;
+        private final WBaseDialog.OnKeyListener mListener;
 
-        private KeyListenerWrapper(BaseDialog.OnKeyListener listener) {
+        private KeyListenerWrapper(WBaseDialog.OnKeyListener listener) {
             mListener = listener;
         }
 
         @Override
         public boolean onKey(DialogInterface dialog, int keyCode, KeyEvent event) {
             // 在横竖屏切换后监听对象会为空
-            if (mListener == null || !(dialog instanceof BaseDialog)) {
+            if (mListener == null || !(dialog instanceof WBaseDialog)) {
                 return false;
             }
-            return mListener.onKey((BaseDialog) dialog, event);
+            return mListener.onKey((WBaseDialog) dialog, event);
         }
     }
 
@@ -1282,7 +1283,7 @@ public class BaseDialog extends AppCompatDialog
         }
 
         @Override
-        public void onShow(BaseDialog dialog) {
+        public void onShow(WBaseDialog dialog) {
             if (mRunnable == null) {
                 return;
             }
@@ -1303,7 +1304,7 @@ public class BaseDialog extends AppCompatDialog
         }
 
         @Override
-        public void onShow(BaseDialog dialog) {
+        public void onShow(WBaseDialog dialog) {
             if (mRunnable == null) {
                 return;
             }
@@ -1324,7 +1325,7 @@ public class BaseDialog extends AppCompatDialog
         }
 
         @Override
-        public void onShow(BaseDialog dialog) {
+        public void onShow(WBaseDialog dialog) {
             if (mRunnable == null) {
                 return;
             }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2023-2024 wintmain
+ * Copyright 2023-2026 wintmain
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package lib.wintmain.wBasis;
+package lib.wintmain.wBasis.base;
 
 import android.animation.ValueAnimator;
 import android.annotation.SuppressLint;
@@ -39,7 +39,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** desc : PopupWindow 技术基类 */
-public class BasePopupWindow extends PopupWindow
+public class WBasePopupWindow extends PopupWindow
         implements ActivityAction,
         HandlerAction,
         ClickAction,
@@ -50,10 +50,10 @@ public class BasePopupWindow extends PopupWindow
     private final Context mContext;
     private PopupBackground mPopupBackground;
 
-    private List<BasePopupWindow.OnShowListener> mShowListeners;
-    private List<BasePopupWindow.OnDismissListener> mDismissListeners;
+    private List<WBasePopupWindow.OnShowListener> mShowListeners;
+    private List<WBasePopupWindow.OnDismissListener> mDismissListeners;
 
-    public BasePopupWindow(@NonNull Context context) {
+    public WBasePopupWindow(@NonNull Context context) {
         super(context);
         mContext = context;
     }
@@ -67,7 +67,7 @@ public class BasePopupWindow extends PopupWindow
      * 设置一个销毁监听器
      *
      * @param listener 销毁监听器对象
-     * @deprecated 请使用 {@link #addOnDismissListener(BasePopupWindow.OnDismissListener)}
+     * @deprecated 请使用 {@link #addOnDismissListener(WBasePopupWindow.OnDismissListener)}
      */
     @Deprecated
     @Override
@@ -83,7 +83,7 @@ public class BasePopupWindow extends PopupWindow
      *
      * @param listener 监听器对象
      */
-    public void addOnShowListener(@Nullable BasePopupWindow.OnShowListener listener) {
+    public void addOnShowListener(@Nullable WBasePopupWindow.OnShowListener listener) {
         if (mShowListeners == null) {
             mShowListeners = new ArrayList<>();
         }
@@ -95,7 +95,7 @@ public class BasePopupWindow extends PopupWindow
      *
      * @param listener 监听器对象
      */
-    public void addOnDismissListener(@Nullable BasePopupWindow.OnDismissListener listener) {
+    public void addOnDismissListener(@Nullable WBasePopupWindow.OnDismissListener listener) {
         if (mDismissListeners == null) {
             mDismissListeners = new ArrayList<>();
             super.setOnDismissListener(this);
@@ -108,7 +108,7 @@ public class BasePopupWindow extends PopupWindow
      *
      * @param listener 监听器对象
      */
-    public void removeOnShowListener(@Nullable BasePopupWindow.OnShowListener listener) {
+    public void removeOnShowListener(@Nullable WBasePopupWindow.OnShowListener listener) {
         if (mShowListeners == null) {
             return;
         }
@@ -120,7 +120,7 @@ public class BasePopupWindow extends PopupWindow
      *
      * @param listener 监听器对象
      */
-    public void removeOnDismissListener(@Nullable BasePopupWindow.OnDismissListener listener) {
+    public void removeOnDismissListener(@Nullable WBasePopupWindow.OnDismissListener listener) {
         if (mDismissListeners == null) {
             return;
         }
@@ -128,13 +128,13 @@ public class BasePopupWindow extends PopupWindow
     }
 
     /** 设置显示监听器集合 */
-    private void setOnShowListeners(@Nullable List<BasePopupWindow.OnShowListener> listeners) {
+    private void setOnShowListeners(@Nullable List<WBasePopupWindow.OnShowListener> listeners) {
         mShowListeners = listeners;
     }
 
     /** 设置销毁监听器集合 */
     private void setOnDismissListeners(
-            @Nullable List<BasePopupWindow.OnDismissListener> listeners) {
+            @Nullable List<WBasePopupWindow.OnDismissListener> listeners) {
         super.setOnDismissListener(this);
         mDismissListeners = listeners;
     }
@@ -146,7 +146,7 @@ public class BasePopupWindow extends PopupWindow
             return;
         }
 
-        for (BasePopupWindow.OnDismissListener listener : mDismissListeners) {
+        for (WBasePopupWindow.OnDismissListener listener : mDismissListeners) {
             listener.onDismiss(this);
         }
     }
@@ -158,7 +158,7 @@ public class BasePopupWindow extends PopupWindow
         }
 
         if (mShowListeners != null) {
-            for (BasePopupWindow.OnShowListener listener : mShowListeners) {
+            for (WBasePopupWindow.OnShowListener listener : mShowListeners) {
                 listener.onShow(this);
             }
         }
@@ -172,7 +172,7 @@ public class BasePopupWindow extends PopupWindow
         }
 
         if (mShowListeners != null) {
-            for (BasePopupWindow.OnShowListener listener : mShowListeners) {
+            for (WBasePopupWindow.OnShowListener listener : mShowListeners) {
                 listener.onShow(this);
             }
         }
@@ -259,32 +259,32 @@ public class BasePopupWindow extends PopupWindow
     public interface OnClickListener<V extends View> {
 
         /** 点击事件触发了 */
-        void onClick(BasePopupWindow popupWindow, V view);
+        void onClick(WBasePopupWindow popupWindow, V view);
     }
 
     /** 创建监听器 */
     public interface OnCreateListener {
 
         /** PopupWindow 创建了 */
-        void onCreate(BasePopupWindow popupWindow);
+        void onCreate(WBasePopupWindow popupWindow);
     }
 
     /** 显示监听器 */
     public interface OnShowListener {
 
         /** PopupWindow 显示了 */
-        void onShow(BasePopupWindow popupWindow);
+        void onShow(WBasePopupWindow popupWindow);
     }
 
     /** 销毁监听器 */
     public interface OnDismissListener {
 
         /** PopupWindow 销毁了 */
-        void onDismiss(BasePopupWindow popupWindow);
+        void onDismiss(WBasePopupWindow popupWindow);
     }
 
     @SuppressWarnings("unchecked")
-    public static class Builder<T extends BasePopupWindow.Builder<?>>
+    public static class Builder<T extends WBasePopupWindow.Builder<?>>
             implements ActivityAction, ResourcesAction, ClickAction, KeyboardAction {
 
         private static final int DEFAULT_ANCHORED_GRAVITY = Gravity.TOP | Gravity.START;
@@ -296,19 +296,19 @@ public class BasePopupWindow extends PopupWindow
         private final Context mContext;
 
         /** PopupWindow 显示监听 */
-        private final List<BasePopupWindow.OnShowListener> mShowListeners = new ArrayList<>();
+        private final List<WBasePopupWindow.OnShowListener> mShowListeners = new ArrayList<>();
 
         /** PopupWindow 销毁监听 */
-        private final List<BasePopupWindow.OnDismissListener> mDismissListeners = new ArrayList<>();
+        private final List<WBasePopupWindow.OnDismissListener> mDismissListeners = new ArrayList<>();
 
         /** PopupWindow 对象 */
-        private BasePopupWindow mPopupWindow;
+        private WBasePopupWindow mPopupWindow;
 
         /** PopupWindow 布局 */
         private View mContentView;
 
         /** 动画样式 */
-        private int mAnimations = BasePopupWindow.ANIM_DEFAULT;
+        private int mAnimations = WBasePopupWindow.ANIM_DEFAULT;
 
         /** 宽度和高度 */
         private int mWidth = WindowManager.LayoutParams.WRAP_CONTENT;
@@ -337,10 +337,10 @@ public class BasePopupWindow extends PopupWindow
         private float mBackgroundDimAmount;
 
         /** PopupWindow 创建监听 */
-        private BasePopupWindow.OnCreateListener mCreateListener;
+        private WBasePopupWindow.OnCreateListener mCreateListener;
 
         /** 点击事件集合 */
-        private SparseArray<BasePopupWindow.OnClickListener<? extends View>> mClickArray;
+        private SparseArray<WBasePopupWindow.OnClickListener<? extends View>> mClickArray;
 
         public Builder(Activity activity) {
             this((Context) activity);
@@ -456,19 +456,19 @@ public class BasePopupWindow extends PopupWindow
         }
 
         /** 设置创建监听 */
-        public T setOnCreateListener(@NonNull BasePopupWindow.OnCreateListener listener) {
+        public T setOnCreateListener(@NonNull WBasePopupWindow.OnCreateListener listener) {
             mCreateListener = listener;
             return (T) this;
         }
 
         /** 添加显示监听 */
-        public T addOnShowListener(@NonNull BasePopupWindow.OnShowListener listener) {
+        public T addOnShowListener(@NonNull WBasePopupWindow.OnShowListener listener) {
             mShowListeners.add(listener);
             return (T) this;
         }
 
         /** 添加销毁监听 */
-        public T addOnDismissListener(@NonNull BasePopupWindow.OnDismissListener listener) {
+        public T addOnDismissListener(@NonNull WBasePopupWindow.OnDismissListener listener) {
             mDismissListeners.add(listener);
             return (T) this;
         }
@@ -527,7 +527,7 @@ public class BasePopupWindow extends PopupWindow
 
         /** 设置点击事件 */
         public T setOnClickListener(
-                @IdRes int id, @NonNull BasePopupWindow.OnClickListener<?> listener) {
+                @IdRes int id, @NonNull WBasePopupWindow.OnClickListener<?> listener) {
             if (mClickArray == null) {
                 mClickArray = new SparseArray<>();
             }
@@ -544,7 +544,7 @@ public class BasePopupWindow extends PopupWindow
 
         /** 创建 */
         @SuppressLint("RtlHardcoded")
-        public BasePopupWindow create() {
+        public WBasePopupWindow create() {
             // 判断布局是否为空
             if (mContentView == null) {
                 throw new IllegalArgumentException("are you ok?");
@@ -561,22 +561,22 @@ public class BasePopupWindow extends PopupWindow
             }
 
             // 如果当前没有设置动画效果，就设置一个默认的动画效果
-            if (mAnimations == BasePopupWindow.ANIM_DEFAULT) {
+            if (mAnimations == WBasePopupWindow.ANIM_DEFAULT) {
                 switch (mGravity) {
                     case Gravity.TOP:
-                        mAnimations = BasePopupWindow.ANIM_TOP;
+                        mAnimations = WBasePopupWindow.ANIM_TOP;
                         break;
                     case Gravity.BOTTOM:
-                        mAnimations = BasePopupWindow.ANIM_BOTTOM;
+                        mAnimations = WBasePopupWindow.ANIM_BOTTOM;
                         break;
                     case Gravity.LEFT:
-                        mAnimations = BasePopupWindow.ANIM_LEFT;
+                        mAnimations = WBasePopupWindow.ANIM_LEFT;
                         break;
                     case Gravity.RIGHT:
-                        mAnimations = BasePopupWindow.ANIM_RIGHT;
+                        mAnimations = WBasePopupWindow.ANIM_RIGHT;
                         break;
                     default:
-                        mAnimations = BasePopupWindow.ANIM_DEFAULT;
+                        mAnimations = WBasePopupWindow.ANIM_DEFAULT;
                         break;
                 }
             }
@@ -600,7 +600,7 @@ public class BasePopupWindow extends PopupWindow
                 View view = mContentView.findViewById(mClickArray.keyAt(i));
                 if (view != null) {
                     view.setOnClickListener(
-                            new BasePopupWindow.ViewClickWrapper(
+                            new WBasePopupWindow.ViewClickWrapper(
                                     mPopupWindow, mClickArray.valueAt(i)));
                 }
             }
@@ -670,8 +670,8 @@ public class BasePopupWindow extends PopupWindow
 
         /** 创建 PopupWindow 对象（子类可以重写此方法来改变 PopupWindow 类型） */
         @NonNull
-        protected BasePopupWindow createPopupWindow(Context context) {
-            return new BasePopupWindow(context);
+        protected WBasePopupWindow createPopupWindow(Context context) {
+            return new WBasePopupWindow(context);
         }
 
         /** 获取 PopupWindow 的根布局 */
@@ -742,7 +742,7 @@ public class BasePopupWindow extends PopupWindow
 
         /** 获取当前 PopupWindow 对象 */
         @Nullable
-        public BasePopupWindow getPopupWindow() {
+        public WBasePopupWindow getPopupWindow() {
             return mPopupWindow;
         }
 
@@ -777,19 +777,19 @@ public class BasePopupWindow extends PopupWindow
     /** PopupWindow 生命周期绑定 */
     private static final class PopupWindowLifecycle
             implements Application.ActivityLifecycleCallbacks,
-            BasePopupWindow.OnShowListener,
-            BasePopupWindow.OnDismissListener {
+            WBasePopupWindow.OnShowListener,
+            WBasePopupWindow.OnDismissListener {
 
-        private BasePopupWindow mPopupWindow;
+        private WBasePopupWindow mPopupWindow;
         private Activity mActivity;
 
-        private PopupWindowLifecycle(Activity activity, BasePopupWindow popupWindow) {
+        private PopupWindowLifecycle(Activity activity, WBasePopupWindow popupWindow) {
             mActivity = activity;
             popupWindow.addOnShowListener(this);
             popupWindow.addOnDismissListener(this);
         }
 
-        private static void with(Activity activity, BasePopupWindow popupWindow) {
+        private static void with(Activity activity, WBasePopupWindow popupWindow) {
             new PopupWindowLifecycle(activity, popupWindow);
         }
 
@@ -840,13 +840,13 @@ public class BasePopupWindow extends PopupWindow
         }
 
         @Override
-        public void onShow(BasePopupWindow popupWindow) {
+        public void onShow(WBasePopupWindow popupWindow) {
             mPopupWindow = popupWindow;
             registerActivityLifecycleCallbacks();
         }
 
         @Override
-        public void onDismiss(BasePopupWindow popupWindow) {
+        public void onDismiss(WBasePopupWindow popupWindow) {
             mPopupWindow = null;
             unregisterActivityLifecycleCallbacks();
         }
@@ -880,7 +880,7 @@ public class BasePopupWindow extends PopupWindow
 
     /** PopupWindow 背景遮盖层实现类 */
     private static class PopupBackground
-            implements BasePopupWindow.OnShowListener, BasePopupWindow.OnDismissListener {
+            implements WBasePopupWindow.OnShowListener, WBasePopupWindow.OnDismissListener {
 
         private float mAlpha;
 
@@ -889,12 +889,12 @@ public class BasePopupWindow extends PopupWindow
         }
 
         @Override
-        public void onShow(BasePopupWindow popupWindow) {
+        public void onShow(WBasePopupWindow popupWindow) {
             popupWindow.setActivityAlpha(mAlpha);
         }
 
         @Override
-        public void onDismiss(BasePopupWindow popupWindow) {
+        public void onDismiss(WBasePopupWindow popupWindow) {
             popupWindow.setActivityAlpha(1);
         }
     }
@@ -902,14 +902,14 @@ public class BasePopupWindow extends PopupWindow
     /** 销毁监听包装类 */
     private static final class DismissListenerWrapper
             extends SoftReference<PopupWindow.OnDismissListener>
-            implements BasePopupWindow.OnDismissListener {
+            implements WBasePopupWindow.OnDismissListener {
 
         private DismissListenerWrapper(PopupWindow.OnDismissListener referent) {
             super(referent);
         }
 
         @Override
-        public void onDismiss(BasePopupWindow popupWindow) {
+        public void onDismiss(WBasePopupWindow popupWindow) {
             // 在横竖屏切换后监听对象会为空
             if (get() == null) {
                 return;
@@ -922,13 +922,13 @@ public class BasePopupWindow extends PopupWindow
     @SuppressWarnings("rawtypes")
     private static final class ViewClickWrapper implements View.OnClickListener {
 
-        private final BasePopupWindow mBasePopupWindow;
+        private final WBasePopupWindow mWBasePopupWindow;
         @Nullable
-        private final BasePopupWindow.OnClickListener mListener;
+        private final WBasePopupWindow.OnClickListener mListener;
 
         private ViewClickWrapper(
-                BasePopupWindow popupWindow, @Nullable BasePopupWindow.OnClickListener listener) {
-            mBasePopupWindow = popupWindow;
+                WBasePopupWindow popupWindow, @Nullable WBasePopupWindow.OnClickListener listener) {
+            mWBasePopupWindow = popupWindow;
             mListener = listener;
         }
 
@@ -938,7 +938,7 @@ public class BasePopupWindow extends PopupWindow
             if (mListener == null) {
                 return;
             }
-            mListener.onClick(mBasePopupWindow, view);
+            mListener.onClick(mWBasePopupWindow, view);
         }
     }
 
@@ -952,7 +952,7 @@ public class BasePopupWindow extends PopupWindow
         }
 
         @Override
-        public void onShow(BasePopupWindow popupWindow) {
+        public void onShow(WBasePopupWindow popupWindow) {
             if (mRunnable == null) {
                 return;
             }
@@ -973,7 +973,7 @@ public class BasePopupWindow extends PopupWindow
         }
 
         @Override
-        public void onShow(BasePopupWindow popupWindow) {
+        public void onShow(WBasePopupWindow popupWindow) {
             if (mRunnable == null) {
                 return;
             }
@@ -994,7 +994,7 @@ public class BasePopupWindow extends PopupWindow
         }
 
         @Override
-        public void onShow(BasePopupWindow popupWindow) {
+        public void onShow(WBasePopupWindow popupWindow) {
             if (mRunnable == null) {
                 return;
             }

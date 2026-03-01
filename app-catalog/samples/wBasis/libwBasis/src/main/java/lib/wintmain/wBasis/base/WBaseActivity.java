@@ -1,5 +1,5 @@
 /*
- * Copyright 2023-2024 wintmain
+ * Copyright 2023-2026 wintmain
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package lib.wintmain.wBasis;
+package lib.wintmain.wBasis.base;
 
 import android.app.Activity;
 import android.content.Context;
@@ -35,7 +35,7 @@ import java.util.List;
 import java.util.Random;
 
 /** desc : Activity 技术基类 */
-public abstract class BaseActivity extends AppCompatActivity
+public abstract class WBaseActivity extends AppCompatActivity
         implements ActivityAction, ClickAction, HandlerAction, BundleAction, KeyboardAction {
 
     /** 错误结果码 */
@@ -125,12 +125,12 @@ public abstract class BaseActivity extends AppCompatActivity
         List<Fragment> fragments = getSupportFragmentManager().getFragments();
         for (Fragment fragment : fragments) {
             // 这个 Fragment 必须是 BaseFragment 的子类，并且处于可见状态
-            if (!(fragment instanceof BaseFragment)
+            if (!(fragment instanceof WBaseFragment)
                     || fragment.getLifecycle().getCurrentState() != Lifecycle.State.RESUMED) {
                 continue;
             }
             // 将按键事件派发给 Fragment 进行处理
-            if (((BaseFragment<?>) fragment).dispatchKeyEvent(event)) {
+            if (((WBaseFragment<?>) fragment).dispatchKeyEvent(event)) {
                 // 如果 Fragment 拦截了这个事件，那么就不交给 Activity 处理
                 return true;
             }

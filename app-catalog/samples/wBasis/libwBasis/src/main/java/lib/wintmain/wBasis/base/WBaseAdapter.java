@@ -1,5 +1,5 @@
 /*
- * Copyright 2023-2024 wintmain
+ * Copyright 2023-2026 wintmain
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package lib.wintmain.wBasis;
+package lib.wintmain.wBasis.base;
 
 import android.content.Context;
 import android.util.SparseArray;
@@ -29,7 +29,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import lib.wintmain.wBasis.action.ResourcesAction;
 
 /** desc : RecyclerView 适配器技术基类 */
-public abstract class BaseAdapter<VH extends BaseAdapter<?>.ViewHolder>
+public abstract class WBaseAdapter<VH extends WBaseAdapter<?>.ViewHolder>
         extends RecyclerView.Adapter<VH> implements ResourcesAction {
 
     /** 上下文对象 */
@@ -57,7 +57,7 @@ public abstract class BaseAdapter<VH extends BaseAdapter<?>.ViewHolder>
     /** ViewHolder 位置偏移值 */
     private int mPositionOffset = 0;
 
-    public BaseAdapter(Context context) {
+    public WBaseAdapter(Context context) {
         mContext = context;
         if (mContext == null) {
             throw new IllegalArgumentException("are you ok?");

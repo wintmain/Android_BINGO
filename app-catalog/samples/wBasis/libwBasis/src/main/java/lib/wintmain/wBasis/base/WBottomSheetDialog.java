@@ -1,5 +1,5 @@
 /*
- * Copyright 2023-2024 wintmain
+ * Copyright 2023-2026 wintmain
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package lib.wintmain.wBasis;
+package lib.wintmain.wBasis.base;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -31,11 +31,12 @@ import androidx.core.view.AccessibilityDelegateCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
+import lib.wintmain.wBasis.R;
 
 /**
  * desc : 在 BaseDialog 基础上加上 {@link com.google.android.material.bottomsheet.BottomSheetDialog} 特性
  */
-public final class BottomSheetDialog extends BaseDialog
+public final class WBottomSheetDialog extends WBaseDialog
         implements OnTouchListener, View.OnClickListener {
 
     private final BottomSheetBehavior<FrameLayout> mBottomSheetBehavior;
@@ -43,11 +44,11 @@ public final class BottomSheetDialog extends BaseDialog
     private boolean mCanceledOnTouchOutside = true;
     private boolean mCanceledOnTouchOutsideSet;
 
-    public BottomSheetDialog(@NonNull Context context) {
+    public WBottomSheetDialog(@NonNull Context context) {
         this(context, R.style.BaseDialogTheme);
     }
 
-    public BottomSheetDialog(@NonNull Context context, int themeResId) {
+    public WBottomSheetDialog(@NonNull Context context, int themeResId) {
         super(context, themeResId);
         mBottomSheetBehavior = new BottomSheetBehavior<>(getContext(), null);
         mBottomSheetBehavior.addBottomSheetCallback(new MyBottomSheetCallback());

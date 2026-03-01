@@ -1,5 +1,5 @@
 /*
- * Copyright 2023-2025 wintmain
+ * Copyright 2023-2026 wintmain
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,13 +14,11 @@
  * limitations under the License.
  */
 
-package lib.wintmain.wBasis.activities;
+package lib.wintmain.wBasis.logger;
 
 import android.os.Bundle;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.FragmentActivity;
-import lib.wintmain.wBasis.logger.Log;
-import lib.wintmain.wBasis.logger.LogWrapper;
 
 public class SampleActivityBase extends FragmentActivity {
     public final static String TAG = SampleActivityBase.class.getSimpleName();
